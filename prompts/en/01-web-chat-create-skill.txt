@@ -1,0 +1,9 @@
+Follow the attached SkillMaker SKILL.md to help me create my own reusable AI skill.
+
+What I want my new skill to do:
+[e.g., Change a photo's pose using a reference pose while keeping the subject's face, outfit, and lighting consistent — OR capture my personal design taste / writing style / teaching workflow]
+
+Where I plan to use this new skill: [Plain Web Chat (ChatGPT / Gemini / Claude) | AI Agent (Antigravity / Claude Code / Cursor / Codex) | Both]
+Preferred skill name (optional): [e.g., pose-transfer-studio]
+
+Please research the fundamentals of this domain first, ask me only the essential clarifying questions (with defaults), show me a concise Skill Blueprint for confirmation, and then generate my self-contained SKILL.md (plus a quick dry-run test).

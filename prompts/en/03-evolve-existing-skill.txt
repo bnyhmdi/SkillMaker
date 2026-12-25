@@ -1,0 +1,9 @@
+Follow SkillMaker SKILL.md (Mode B — Evolve Existing Skill).
+
+Attached / pasted existing SKILL.md:
+[Paste or attach your current SKILL.md]
+
+What went wrong when I tested it in real use:
+[e.g., The AI kept changing the person's face when transferring the pose / It wrote generic corporate fluff / It skipped asking for confirmation]
+
+Diagnose the root cause in my current skill, propose surgical fixes, update the SKILL.md cleanly without breaking working rules, and run a dry-run test on my failure case.

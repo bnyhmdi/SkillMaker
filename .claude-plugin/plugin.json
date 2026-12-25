@@ -1,0 +1,14 @@
+{
+  "name": "skillmaker",
+  "version": "0.9.0-beta.1",
+  "description": "Universal AI Skill Authoring assistant: research any domain, run an adaptive Q&A interview, extract rules from visual/text references, and build a self-contained SKILL.md usable in both plain LLM web chats (ChatGPT, Gemini, Claude) and AI coding agents (Antigravity, Claude Code, Cursor, Codex).",
+  "author": {
+    "name": "JanuarcProject",
+    "url": "https://github.com/JanuarcProject"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/JanuarcProject/SkillMaker",
+  "skills": [
+    "./skills/skillmaker"
+  ]
+}
