@@ -7,7 +7,7 @@
     "url": "https://github.com/JanuarcProject"
   },
   "license": "MIT",
-  "repository": "https://github.com/JanuarcProject/SkillMaker",
+  "repository": "https://github.com/bnyhmdi/SkillMaker",
   "skills": [
     "./skills/skillmaker"
   ]
