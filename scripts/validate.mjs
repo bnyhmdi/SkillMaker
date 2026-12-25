@@ -345,23 +345,6 @@ function main() {
       }
     }
 
-    const promptsDir = path.join(ROOT, "prompts", "en");
-    let promptCount = 0;
-    if (fs.existsSync(promptsDir)) {
-      const promptFiles = fs
-        .readdirSync(promptsDir)
-        .filter((f) => f.endsWith(".txt"))
-        .sort();
-      promptCount = promptFiles.length;
-      promptFiles.forEach((f, idx) => {
-        const expectedPrefix = String(idx + 1).padStart(2, "0") + "-";
-        if (!f.startsWith(expectedPrefix)) {
-          fail(`prompts/en/${f}: expected sequential prefix "${expectedPrefix}"`);
-        }
-        scanLeaks(`prompts/en/${f}`, fs.readFileSync(path.join(promptsDir, f), "utf8"), fail);
-      });
-    }
-
     const evalPath = path.join(ROOT, "evals", "scenarios.md");
     if (fs.existsSync(evalPath)) {
       scanLeaks("evals/scenarios.md", fs.readFileSync(evalPath, "utf8"), fail);
@@ -380,7 +363,7 @@ function main() {
       );
     }
     console.log(
-      `\nSTRUCTURE VALID: All checks passed (0 errors, ${promptCount} prompts, 0 em/en dashes or emojis in README, 0 leaks).`
+      `\nSTRUCTURE VALID: All checks passed (0 errors, 0 em/en dashes or emojis in README, 0 leaks).`
     );
   }
 }

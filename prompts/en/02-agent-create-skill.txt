@@ -1,9 +1,0 @@
-/skillmaker
-Help me design, build, and validate a custom skill directly from our conversation.
-
-What this skill should do: [Describe any goal, workflow, or capability you want AI to learn]
-Target environment: [Both Web Chat and AI Agents | AI Agent Extended Skill]
-Preferred skill name (optional): [kebab-case-name]
-Attached references/examples (optional): [Attach images, sample outputs, docs, or URLs]
-
-Research the domain, ask focused questions, confirm the Skill Profile and Blueprint with me, build the skill cleanly, and run structural validation plus a dry-run test.

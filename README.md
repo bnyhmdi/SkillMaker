@@ -58,7 +58,7 @@ SkillMaker never dumps a generic template on Turn 1. Everything flows naturally 
 No CLI, folders, or MCP required:
 1. Open [`skills/skillmaker/SKILL.md`](skills/skillmaker/SKILL.md) on GitHub and click **Raw** or **Download**.
 2. Upload or paste that single file into ChatGPT, Gemini, or Claude.
-3. Start chatting naturally about the skill you want to create or improve (or use [`prompts/en/01-web-chat-create-skill.txt`](prompts/en/01-web-chat-create-skill.txt)).
+3. Start chatting naturally in any wording about the skill you want to create or improve. No starter prompt is required.
 
 ### Option 2: Universal Skills CLI (Recommended for Agents)
 ```bash
@@ -97,8 +97,6 @@ Simply share your existing `SKILL.md` and tell SkillMaker what went wrong:
 Here is my current SKILL.md. When I used it, the AI ignored my lighting rules and sounded too robotic. Fix what is causing that without breaking what already works.
 ```
 
-Optional starter prompts are in [`prompts/en/`](prompts/en/).
-
 ---
 
 ## Built In Skill Validator and Tests
@@ -129,11 +127,6 @@ SkillMaker/
 │       └── validate.yml
 ├── evals/
 │   └── scenarios.md
-├── prompts/
-│   └── en/
-│       ├── 01-web-chat-create-skill.txt
-│       ├── 02-agent-create-skill.txt
-│       └── 03-evolve-existing-skill.txt
 ├── scripts/
 │   ├── validate.mjs
 │   └── validate.test.mjs

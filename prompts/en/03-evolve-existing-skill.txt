@@ -1,9 +1,0 @@
-Follow SkillMaker SKILL.md to review and improve my existing skill.
-
-Attached / pasted existing SKILL.md:
-[Paste or attach your current SKILL.md]
-
-What went wrong when I tested it in real use:
-[e.g., The AI kept changing the person's face when transferring the pose / It sounded too stiff / It skipped asking for confirmation]
-
-Diagnose the root cause, suggest surgical fixes, update the SKILL.md cleanly without breaking what already works, and run a dry-run regression check on my failure case.

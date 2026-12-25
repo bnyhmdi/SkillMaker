@@ -1,9 +1,0 @@
-Follow the attached SkillMaker SKILL.md to help me create my own reusable AI skill.
-
-What I want AI to do with this skill:
-[Describe anything you want AI to learn — e.g., change a photo's pose from a reference while keeping face and outfit identical, help plan weekly study sessions, match my personal writing or design style, etc.]
-
-Where I plan to use it: [Plain Web Chat (ChatGPT / Gemini / Claude) | AI Agent (Antigravity / Claude Code / Cursor / Codex) | Both]
-Preferred skill name (optional): [e.g., my-custom-skill]
-
-Research the fundamentals first, ask me only the essential questions, show me a short Skill Profile and Blueprint to confirm, and then generate my self-contained SKILL.md with a quick dry-run test.
