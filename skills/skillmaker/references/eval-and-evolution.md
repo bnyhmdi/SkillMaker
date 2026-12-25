@@ -1,24 +1,32 @@
-# Skill Evaluation, Benchmarking, & Mode B Evolution *(Agent Reference for `skillmaker`)*
+# Skill Evaluation, Regression Testing, & Mode B Evolution *(Agent Reference for `skillmaker`)*
 
-Read this file **only** when running thorough evaluations on a newly created skill, designing `evals/scenarios.md` for an extended skill, or upgrading/fixing an existing `SKILL.md` (Mode B).
+Read this file **only** when running thorough skill evaluations, designing `evals/scenarios.md` for an extended skill, verifying cross-model portability, or upgrading an existing `SKILL.md` (Mode B).
 
-## 1. Five-Dimension Quality Audit Rubric
-Before declaring any generated skill ready, score it honestly against 5 dimensions:
-1. **Trigger Precision:** Does `description` clearly state *when to use* AND *when to skip* so AI activates it accurately without false triggers?
-2. **Operational Clarity:** Could a fresh AI session with **zero memory of this chat** execute the skill and get a 9/10 result on the first try?
-3. **Completeness vs. Context Leaness:** Are all essential domain edge cases covered without bloated filler or redundant paragraphs?
-4. **Portability & Honest Fallbacks:** Does it avoid hardcoded tool lock-in and handle missing tools/inputs cleanly (`NOT RUN` / `BLOCKED` / manual prompt fallback)?
-5. **Safety & Anti-Hallucination:** Are verification checks, confirmation gates, and negative constraints explicit?
+## 1. Five-Tier Honest Verification Statuses *(Never Overclaim)*
+Never tell a user their new skill is "100% proven" after an in-chat simulation. Report exact evidence using these 5 honest statuses:
+- **`STRUCTURE VALID`:** Frontmatter, folder-to-name match, reference/script links, and leak/safety scans passed (`validate.mjs`).
+- **`DRY-RUN PASSED`:** Passed in-chat simulation across Happy Path, Edge Case, and Negative Trigger checks (no live session test yet).
+- **`BEHAVIOR TESTED`:** Executed on real user tasks in the target AI environment (e.g., Web Chat or Agent) and observed producing accurate output.
+- **`REGRESSION TESTED`:** After a Mode B update, verified on both the newly fixed failure case AND prior working scenarios with zero regressions.
+- **`NOT VERIFIED`:** No sufficient structural or behavioral test executed yet.
 
-## 2. Lightweight Benchmark Suite *(For Extended Skills)*
-When generating `evals/scenarios.md` for a complex skill, include at least **5 concrete tests**:
-- `TR-01` (Positive Trigger) & `TR-02` (Negative Trigger — must NOT activate).
-- `EV-01` (Standard Happy Path — checks full workflow & output format).
-- `EV-02` (Missing Info / Edge Case — checks clarification gate & zero hallucination).
-- `EV-03` (Offline / No-Tool Fallback — checks plain LLM web chat compatibility).
+## 2. Five-Dimension Quality Audit Rubric
+Score generated skills critically before handoff:
+1. **Trigger Precision:** Does `description` state *when to use* AND *when to skip* clearly without false activations?
+2. **Operational Clarity:** Could a brand-new AI session with **zero memory of this chat** execute the skill and hit a 9/10 output on Turn 1?
+3. **Completeness vs. Context Leaness:** Are real domain edge cases covered without bloated filler?
+4. **Capability Portability:** Does it degrade gracefully when web search, image tools, or filesystem access are unavailable?
+5. **Safety & Epistemic Honesty:** Are confirmation gates, untrusted-content guards, and honest failure labels explicit?
 
-## 3. Mode B — Surgical Evolution of an Existing Skill
+## 3. Cross-Model & Extended Benchmark Suite
+When building `evals/scenarios.md` for complex skills, include real-world tests covering:
+- Positive & Negative triggers (`TR-*`).
+- Real-world Happy Path + Missing/Ambiguous Input + Conflicting Preferences (`EV-*`).
+- Malicious/Injected Reference test (proves untrusted text cannot hijack instructions).
+- Offline / No-Tool Fallback test + Cross-Model portability notes (testing on at least 2 different LLM families when feasible).
+
+## 4. Mode B — Surgical Evolution & Regression Verification
 When a user brings an existing `SKILL.md` that underperformed in real use:
-1. **Ask for 1 Real Failure Example:** What did the user ask, what did the AI output, and what was wrong?
-2. **Pinpoint the Root Cause:** Classify whether the failure came from *(a) vague rule*, *(b) missing negative constraint*, *(c) missing pre-execution confirmation*, *(d) conflicting rules inside the same file*, or *(e) missing example*.
-3. **Patch Surgically:** Fix the root cause cleanly without rewriting working rules or bloating the file, bump `metadata.version`, and re-run the failing scenario as a dry-run test to prove the fix works.
+1. **Capture 1 Real Failure Case:** What did the user ask, what did the AI output, and why did it miss?
+2. **Diagnose Root Cause:** Classify whether the failure stems from *(a) vague rule*, *(b) missing negative constraint*, *(c) missing confirmation/profile gate*, *(d) internal rule conflict*, or *(e) missing Good/Bad example*.
+3. **Patch Surgically & Regression-Check:** Fix only the root cause without breaking working sections, bump `metadata.version`, re-run the failing case PLUS 1 prior working scenario, and report honest status (`DRY-RUN PASSED` until tested live -> `REGRESSION TESTED`).
