@@ -1,7 +1,7 @@
 {
   "name": "skillmaker",
   "version": "0.1.0-beta.1",
-  "description": "Universal AI Skill Authoring assistant (v0.1.0-beta.1): researches any domain with evidence labels, runs a dynamic Q&A interview, extracts a confidence-scored Skill Profile from references, and builds a self-contained SKILL.md instruction-portable across plain LLM web chats and extensible in AI coding agents.",
+  "description": "Universal AI Skill Authoring roadmap (v0.1.0-beta.1): learns directly from conversation with the user to create or improve a self-contained SKILL.md for anything AI can help with. Automatically runs standalone in plain LLM web chats and unlocks references, scripts, and evals inside AI agents.",
   "author": {
     "name": "JanuarcProject",
     "url": "https://github.com/JanuarcProject"

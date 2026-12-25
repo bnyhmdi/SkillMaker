@@ -1,7 +1,7 @@
 # SkillMaker
 
 > **Do not just use AI. Teach AI how you want it to work.**
-> A universal AI skill authoring assistant built around one standalone `SKILL.md` file. It is instruction portable across plain LLM web chats (ChatGPT, Gemini, Claude) and automatically expands with `references/`, `scripts/`, and `evals/` inside AI coding agents (Antigravity, Claude Code, Cursor, Codex).
+> A universal AI skill authoring roadmap built around one standalone `SKILL.md` file. It learns directly from your conversation to create or improve custom skills for anything AI can help with, runs automatically on its own in plain LLM web chats (ChatGPT, Gemini, Claude), and automatically unlocks `references/`, `scripts/`, and `evals/` when used inside AI agents (Antigravity, Claude Code, Cursor, Codex).
 
 [![Version: v0.1.0-beta.1](https://img.shields.io/badge/Version-v0.1.0--beta.1-f59e0b.svg)](#how-it-works)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -11,57 +11,54 @@
 
 ## What Is SkillMaker?
 
-SkillMaker is a single master skill that helps anyone design, build, and evolve their own reusable AI skill from scratch, or audit and improve an existing `SKILL.md`.
+SkillMaker is a single master skill that acts as a **roadmap for AI itself**. Instead of forcing users to learn technical modes or rigid forms, SkillMaker teaches AI how to learn directly from natural conversation with you: understanding your goal, respecting the real boundaries of the AI model, researching fundamentals, extracting your preferences from examples, and turning all of it into a reusable, self contained `SKILL.md` with any name you choose.
 
-Instead of relying on vague one off prompts or waiting for someone else to build a skill for your workflow, SkillMaker acts as a skill architect: it researches your domain with clear evidence labels, asks focused adaptive questions, extracts a confidence scored **Skill Profile** from your examples or references for you to correct, and compiles a clean, operational `SKILL.md` that you can name freely and reuse across AI tools.
+Whether you want to create a brand new skill from an idea or improve an existing `SKILL.md` that is misbehaving, SkillMaker detects what you need automatically from the conversation.
 
 ---
 
 ## What Is It For?
 
-SkillMaker is domain agnostic and works for both technical and non technical users in any field:
+SkillMaker is **not limited to software engineers, designers, editors, or writers**. It is built for **anything you want to teach an AI to do reliably**, limited only by what the AI model itself can do:
 
-* **Visual and Creative Work:** Photo pose transfer from references (preserving subject identity, outfit, and lighting), personal graphic or UI design taste, photography grading, and video editing guidelines.
-* **Writing and Fiction:** Novel writing rules (POV, continuity bible, character voice), personal editorial voice, social posts, client proposals, and academic reviews.
-* **Analysis and Education:** Financial spreadsheet auditing, math or language tutoring methodology, and structured study coaching.
-* **Engineering and Investigation:** Custom coding conventions, lawful APK or software inspection workflows, QA rubrics, and automation standards.
+* **Everyday and Personal Use:** Study coaching, habit planning, travel or meal organization, decision frameworks, and personal communication standards.
+* **Creative and Visual Tasks:** Photo pose transfer from references (preserving identity, outfit, and lighting), personal aesthetic or layout taste, story and novel continuity rules, and video or audio guidance.
+* **Knowledge, Business, and Analysis:** Research workflows, spreadsheet or financial checks, customer reply playbooks, tutoring styles, and presentation structure.
+* **Technical and Agent Workflows:** Custom coding standards, software or APK inspection workflows, QA checklists, and local automation.
 
 ---
 
-## Instruction Portability vs. Runtime Compatibility
+## Automatic Environment Adaptation (Instruction Portability vs. Runtime Compatibility)
 
-SkillMaker separates **instruction portability** (an AI can read and follow the rules in `SKILL.md`) from **runtime compatibility** (auto discovery, local file writes, and script execution):
+You never need to switch modes manually. SkillMaker adapts automatically to whatever environment it is placed in, while staying honest about the difference between **instruction portability** (an AI can read and follow `SKILL.md`) and **runtime compatibility** (auto discovery, local files, and script execution):
 
-| Environment | Layer Used | What Works Automatically | Honest Limitations |
+| Environment | What Gets Loaded Automatically | What Works | Honest Limitations |
 | :--- | :--- | :--- | :--- |
-| **Plain LLM Web Chat** (ChatGPT, Gemini, Claude Web) | [`skills/skillmaker/SKILL.md`](skills/skillmaker/SKILL.md) (Single File) | Reads and follows the full 6 stage workflow directly in chat; outputs copy ready Markdown or platform prompts. | Does not auto register permanent skills across sessions or execute local scripts; attach or paste when starting a chat. |
-| **AI Coding Agents** (Antigravity, Claude Code, Cursor, Codex) | `SKILL.md` plus auto loaded `references/`, [`scripts/validate.mjs`](scripts/validate.mjs), [`evals/scenarios.md`](evals/scenarios.md) | Auto triggers `/skillmaker`, writes real skill folders, extracts multi example profiles, runs script safety checks, and validates output via CLI. | Behavior quality still depends on the active LLM model and available host tools. |
+| **Plain LLM Web Chat** (ChatGPT, Gemini, Claude Web) | Only [`skills/skillmaker/SKILL.md`](skills/skillmaker/SKILL.md) (100% standalone) | Full conversation driven discovery, Skill Profile extraction, Blueprint confirmation, copy ready `SKILL.md`, and in chat dry run check. | Does not auto register permanent skills across new chats or run local scripts; upload or paste the file when starting a chat. |
+| **AI Coding Agents** (Antigravity, Claude Code, Cursor, Codex) | Full SkillMaker workspace (`SKILL.md` plus `references/`, [`scripts/validate.mjs`](scripts/validate.mjs), [`evals/scenarios.md`](evals/scenarios.md)) | Auto triggers `/skillmaker`, writes real skill folders, extracts multi example profiles, audits script safety, and validates structure via CLI. | Output quality still depends on the active AI model and connected tools. |
 
 ---
 
 ## How It Works
 
-SkillMaker never dumps a generic template on Turn 1. It follows six adaptive stages:
+SkillMaker never dumps a generic template on Turn 1. Everything flows naturally through six adaptive stages:
 
-1. **Discovery and Goal Identification:** Clarifies the exact job, target users, and target AI environment without forcing engineering templates onto non technical domains.
-2. **Fundamental Domain Research:** Verifies real world fundamentals and failure modes before interviewing, labeling claims honestly as `[OBSERVED]`, `[INFERRED]`, `[ASSUMPTION]`, or `[UNKNOWN]`.
-3. **Dynamic Q&A and Skill Profile Extraction:** Starts lean (typically 3 to 7 targeted questions with smart defaults), resolves conflicting preferences explicitly, and generates a structured **Draft Skill Profile** with `confidence: high | medium | low` from your liked and disliked references so you can correct it before construction.
-4. **Blueprint Confirmation Gate:** Presents the skill name (your choice), trigger and skip conditions, rule map, and three clear output formats:
-   * **Standalone Skill (`SKILL.md`):** Default for maximum instruction portability.
-   * **Extended Agent Skill:** `SKILL.md` plus `references/`, optional `scripts/`, `assets/`, and `evals/` for complex agent workflows.
-   * **Platform Specific Instruction Prompt:** Trimmed configuration prompt ready for ChatGPT Custom GPTs, Gemini Gems, or Claude Projects.
-5. **Operational Construction:** Produces a 100% self contained skill (zero dependence on the authoring chat) with executable steps, hard boundaries, capability aware fallbacks, and Good vs. Bad behavioral examples.
-6. **Dry Run Audit and Honest 5 Tier Status:** Runs a 3 case sanity simulation and reports honest verification statuses (`STRUCTURE VALID`, `DRY-RUN PASSED`, `BEHAVIOR TESTED`, `REGRESSION TESTED`, `NOT VERIFIED`). Supports **Mode B** anytime to diagnose and surgically evolve existing skills with regression checks.
+1. **Understand the Goal and Model Boundaries:** Learns what you want AI to do from natural conversation and stays honest about what the target AI model can and cannot perform natively.
+2. **Research Domain Fundamentals:** Checks real world fundamentals and common failure modes before interviewing, labeling evidence honestly as `[OBSERVED]`, `[INFERRED]`, `[ASSUMPTION]`, or `[UNKNOWN]`.
+3. **Natural Adaptive Q&A and Skill Profile Extraction:** Asks a few focused questions (with smart defaults), resolves conflicting preferences explicitly, and summarizes a confidence scored **Draft Skill Profile** (`high | medium | low`) from any examples you share so you can correct it first.
+4. **Blueprint Confirmation Gate:** Confirms the skill name, trigger and skip rules, core workflow, and best fit output shape (**Standalone `SKILL.md`**, **Extended Agent Skill**, or **Platform Specific Instruction Prompt** for Custom GPTs, Gemini Gems, or Claude Projects).
+5. **Self Contained Construction:** Writes operational, step by step rules with zero dependence on the authoring chat, capability aware fallbacks, safety boundaries, and concrete Good vs. Bad examples.
+6. **Dry Run Check and Honest 5 Tier Status:** Tests the skill on 3 realistic mini scenarios and reports exact verification status (`STRUCTURE VALID`, `DRY-RUN PASSED`, `BEHAVIOR TESTED`, `REGRESSION TESTED`, or `NOT VERIFIED`). If you share an existing skill later, SkillMaker automatically diagnoses failures, patches surgically, and checks for regressions.
 
 ---
 
 ## Installation
 
 ### Option 1: Plain LLM Web Chat (ChatGPT, Gemini, Claude Web, Zero Setup)
-No CLI, folder setup, or MCP required:
+No CLI, folders, or MCP required:
 1. Open [`skills/skillmaker/SKILL.md`](skills/skillmaker/SKILL.md) on GitHub and click **Raw** or **Download**.
-2. Upload the `SKILL.md` file (or paste its contents) into ChatGPT, Gemini, or Claude.
-3. Describe the custom skill you want to create in your preferred language, or paste [`prompts/en/01-web-chat-create-skill.txt`](prompts/en/01-web-chat-create-skill.txt).
+2. Upload or paste that single file into ChatGPT, Gemini, or Claude.
+3. Start chatting naturally about the skill you want to create or improve (or use [`prompts/en/01-web-chat-create-skill.txt`](prompts/en/01-web-chat-create-skill.txt)).
 
 ### Option 2: Universal Skills CLI (Recommended for Agents)
 ```bash
@@ -86,21 +83,21 @@ Copy-Item -Recurse -Force .\SkillMaker\skills\skillmaker "$env:USERPROFILE\.gemi
 
 ## How to Use
 
-### Create a New Skill (Mode A)
-Invoke `/skillmaker` in your agent (or attach `skills/skillmaker/SKILL.md` in Web Chat) and describe your goal:
+### Create a New Skill Naturally
+Attach `skills/skillmaker/SKILL.md` in plain Web Chat (or invoke `/skillmaker` in an agent) and talk normally:
 ```text
-Help me build a reusable skill to change a photo's pose using a reference pose image while keeping the subject's face, outfit, and lighting consistent.
+Help me build a reusable skill so AI can change a photo's pose from a reference image while keeping the person's face, outfit, and lighting consistent.
 I want to use this skill in both Gemini Web and Antigravity.
 ```
-Review the extracted Skill Profile and Skill Blueprint, adjust anything you want (or reply `"go default"`), and receive your finished `SKILL.md`.
+Answer the short questions (or reply `"go default"`), review your Skill Profile and Blueprint, and get your finished `SKILL.md`.
 
-### Upgrade an Existing Skill (Mode B)
-Paste or attach your existing `SKILL.md` along with a real failure example (or use [`prompts/en/03-evolve-existing-skill.txt`](prompts/en/03-evolve-existing-skill.txt)):
+### Improve an Existing Skill Naturally
+Simply share your existing `SKILL.md` and tell SkillMaker what went wrong:
 ```text
-Audit my attached SKILL.md using Mode B. When I tested it, the AI kept changing the lighting and ignored my negative rules. Fix the root cause and verify no regressions.
+Here is my current SKILL.md. When I used it, the AI ignored my lighting rules and sounded too robotic. Fix what is causing that without breaking what already works.
 ```
 
-Starter prompts for Web Chat, Agents, and Mode B are available in [`prompts/en/`](prompts/en/).
+Optional starter prompts are in [`prompts/en/`](prompts/en/).
 
 ---
 

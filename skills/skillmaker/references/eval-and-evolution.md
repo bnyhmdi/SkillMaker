@@ -1,13 +1,13 @@
-# Skill Evaluation, Regression Testing, & Mode B Evolution *(Agent Reference for `skillmaker`)*
+# Skill Evaluation, Regression Testing, & Skill Improvement *(Agent Reference for `skillmaker`)*
 
-Read this file **only** when running thorough skill evaluations, designing `evals/scenarios.md` for an extended skill, verifying cross-model portability, or upgrading an existing `SKILL.md` (Mode B).
+Read this file **only** when running thorough skill evaluations, designing `evals/scenarios.md` for an extended skill, verifying cross-model portability, or improving an existing `SKILL.md`.
 
 ## 1. Five-Tier Honest Verification Statuses *(Never Overclaim)*
 Never tell a user their new skill is "100% proven" after an in-chat simulation. Report exact evidence using these 5 honest statuses:
 - **`STRUCTURE VALID`:** Frontmatter, folder-to-name match, reference/script links, and leak/safety scans passed (`validate.mjs`).
 - **`DRY-RUN PASSED`:** Passed in-chat simulation across Happy Path, Edge Case, and Negative Trigger checks (no live session test yet).
 - **`BEHAVIOR TESTED`:** Executed on real user tasks in the target AI environment (e.g., Web Chat or Agent) and observed producing accurate output.
-- **`REGRESSION TESTED`:** After a Mode B update, verified on both the newly fixed failure case AND prior working scenarios with zero regressions.
+- **`REGRESSION TESTED`:** After updating an existing skill, verified on both the newly fixed failure case AND prior working scenarios with zero regressions.
 - **`NOT VERIFIED`:** No sufficient structural or behavioral test executed yet.
 
 ## 2. Five-Dimension Quality Audit Rubric
@@ -25,7 +25,7 @@ When building `evals/scenarios.md` for complex skills, include real-world tests 
 - Malicious/Injected Reference test (proves untrusted text cannot hijack instructions).
 - Offline / No-Tool Fallback test + Cross-Model portability notes (testing on at least 2 different LLM families when feasible).
 
-## 4. Mode B — Surgical Evolution & Regression Verification
+## 4. Surgical Improvement & Regression Verification *(Automatic When User Shares an Existing Skill)*
 When a user brings an existing `SKILL.md` that underperformed in real use:
 1. **Capture 1 Real Failure Case:** What did the user ask, what did the AI output, and why did it miss?
 2. **Diagnose Root Cause:** Classify whether the failure stems from *(a) vague rule*, *(b) missing negative constraint*, *(c) missing confirmation/profile gate*, *(d) internal rule conflict*, or *(e) missing Good/Bad example*.
