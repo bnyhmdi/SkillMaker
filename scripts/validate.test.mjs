@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { validateSkillDir } from "./validate.mjs";
+import { validateJsonSpec, validateSkillDir } from "./validate.mjs";
 
 function makeTempSkill(folderName, files) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "skillmaker-test-"));
@@ -71,4 +71,24 @@ test("rejects description over 1024 characters", () => {
   validateSkillDir(dir, "long-desc", (m) => errors.push(m));
   fs.rmSync(base, { recursive: true, force: true });
   assert.ok(errors.some((e) => e.includes("exceeds 1024 chars")));
+});
+
+test("validates standalone JSON spec and rejects broken JSON", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "skillmaker-json-"));
+  const goodPath = path.join(base, "pose-transfer.json");
+  const badPath = path.join(base, "broken.json");
+  fs.writeFileSync(
+    goodPath,
+    JSON.stringify({ spec_name: "pose-transfer", input_roles: { image_1: "subject", image_2: "pose" } }),
+    "utf8"
+  );
+  fs.writeFileSync(badPath, "{ bad json,", "utf8");
+  const goodErrors = [];
+  const summary = validateJsonSpec(goodPath, "pose-transfer.json", (m) => goodErrors.push(m));
+  const badErrors = [];
+  validateJsonSpec(badPath, "broken.json", (m) => badErrors.push(m));
+  fs.rmSync(base, { recursive: true, force: true });
+  assert.equal(goodErrors.length, 0);
+  assert.equal(summary.keys, 2);
+  assert.ok(badErrors.some((e) => e.includes("invalid JSON")));
 });

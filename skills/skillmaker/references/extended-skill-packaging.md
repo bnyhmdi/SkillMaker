@@ -1,6 +1,6 @@
-# Extended Multi-File Packaging, Script Security, & Capability Adapters *(Agent Reference for `skillmaker`)*
+# Extended Packaging, Non-Markdown Outputs, Script Security, & Capability Adapters *(Agent Reference for `skillmaker`)*
 
-Read this file **only** when the user's new skill warrants multiple files (AI Agent mode), includes scripts/dependencies, or needs adaptation across platforms with different capabilities.
+Read this file **only** when the user's new skill warrants multiple files (AI Agent mode), needs a non-Markdown output format (`.json`, `.yaml`, `.xml`, `.txt`), includes scripts/dependencies, or needs adaptation across platforms with different capabilities.
 
 ## 1. Operational Complexity Criteria *(Single-File vs. Extended Agent Skill)*
 - **Keep as Standalone Single-File (`<name>/SKILL.md`):** Default whenever instructions fit cleanly under **`~1,500` words**, follow a single cohesive workflow, and require no custom scripts or templates. Maximizes instruction portability across plain Web Chat and AI Agents.
@@ -30,3 +30,12 @@ Adapt output based on **actual platform capabilities**, not just product names:
 - **Capability Tier 1 — Chat-Only Instruction Hosts *(ChatGPT Web, Gemini Web, Claude Web, Custom GPTs, Gemini Gems, Claude Projects)*:** Can read and follow instructions in chat, cannot auto-discover directories or execute local scripts -> emit **Standalone `SKILL.md`** or **Platform-Specific Instruction Prompt** (strip YAML frontmatter, respect host char limits, replace file writes with copyable Markdown output).
 - **Capability Tier 2 — File & Tool Agents *(Antigravity, Claude Code, Cursor, Codex, OpenCode)*:** Support `agentskills.io` discovery (`name` kebab-case matching folder, `description <= 1024`, allowed keys: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`), progressive `references/`, local file writes, and optional script execution.
 - **Automated Structural Check:** When Node.js is available, run `node scripts/validate.mjs --target <path-to-generated-skill>` before handing off to confirm **`STRUCTURE VALID`**.
+
+## 4. Non-Markdown & Companion File Outputs (`.json`, `.yaml`, `.xml`, `.txt`)
+SkillMaker is **not locked to Markdown**. Whenever a user's workflow works cleaner by attaching a structured file alongside media or data—such as uploading **2 images (source photo + pose photo/drawing/sketch) + 1 `.json` file** into Gemini, ChatGPT, or an image pipeline—produce the exact format that fits best:
+- **`.json` (Strict JSON Spec):** Best for multimodal image/video workflows, APIs, automation tools (n8n/Zapier), and deterministic input-slot mapping. Must be 100% valid JSON (double quotes, zero comments, zero trailing commas) with explicit `input_roles`, `preserve_locks`, `transform_targets`, `execution_steps`, `strictly_avoid`, and `fallback_if_tool_unavailable`.
+- **`.yaml` (Human-Readable Structured Spec):** Best when users frequently tweak parameters by hand (writing style profiles, study plans, brand rubrics) while keeping strict key-value structure.
+- **`.xml` (Prompt-Tag Spec):** Best for tag-delimited workflows (Claude-heavy pipelines, strict `<role>`, `<inputs>`, `<constraints>`, `<examples>` separation).
+- **`.txt` (Universal Plain-Text Preset):** Best for zero-friction copy-paste into mobile apps, Custom GPTs, Gemini Gems, or users who dislike syntax punctuation.
+- **Paired Output (`SKILL.md` + Companion Asset):** For complex Agent skills, keep instructions in `SKILL.md` and store reusable `.json`/`.yaml`/`.xml` presets inside `assets/` so both humans and agents can reuse them cleanly.
+- **Universal Hygiene:** Every non-Markdown output must still obey Zero Chat Dependency, PII/secret scrubbing, and syntax validation (`JSON.parse` when Node/Python is available -> `STRUCTURE VALID`).

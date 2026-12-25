@@ -146,6 +146,22 @@ function scanScriptSafety(filePath, content, fail) {
   }
 }
 
+export function validateJsonSpec(filePath, relLabel, fail) {
+  const raw = fs.readFileSync(filePath, "utf8");
+  scanLeaks(relLabel, raw, fail);
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      fail(`${relLabel}: JSON spec root must be an object`);
+      return null;
+    }
+    return { keys: Object.keys(parsed).length, bytes: Buffer.byteLength(raw, "utf8") };
+  } catch (err) {
+    fail(`${relLabel}: invalid JSON (${err.message})`);
+    return null;
+  }
+}
+
 export function validateSkillDir(skillDir, relLabel, fail) {
   const skillMdPath = path.join(skillDir, "SKILL.md");
   if (!fs.existsSync(skillMdPath)) {
@@ -242,6 +258,14 @@ export function validateSkillDir(skillDir, relLabel, fail) {
     }
   }
 
+  // Validate optional skill-local assets/*.json specs
+  const localAssetsDir = path.join(skillDir, "assets");
+  if (fs.existsSync(localAssetsDir) && fs.statSync(localAssetsDir).isDirectory()) {
+    for (const f of fs.readdirSync(localAssetsDir).filter((x) => x.endsWith(".json"))) {
+      validateJsonSpec(path.join(localAssetsDir, f), `${relLabel}/assets/${f}`, fail);
+    }
+  }
+
   const words = body.trim().split(/\s+/).filter(Boolean).length;
   return {
     name: typeof fields.name === "string" ? fields.name : folderName,
@@ -261,15 +285,31 @@ function main() {
   if (targetIdx !== -1) {
     const targetArg = args[targetIdx + 1];
     if (!targetArg) {
-      console.error("Usage: node scripts/validate.mjs --target <path-to-skill-dir>");
+      console.error("Usage: node scripts/validate.mjs --target <path-to-skill-dir-or-json>");
       process.exit(1);
     }
-    const targetDir = path.resolve(process.cwd(), targetArg);
-    if (!fs.existsSync(targetDir) || !fs.statSync(targetDir).isDirectory()) {
-      console.error(`FAIL: target directory not found: ${targetDir}`);
+    const targetPath = path.resolve(process.cwd(), targetArg);
+    if (!fs.existsSync(targetPath)) {
+      console.error(`FAIL: target path not found: ${targetPath}`);
       process.exit(1);
     }
-    const summary = validateSkillDir(targetDir, path.basename(targetDir), fail);
+    if (fs.statSync(targetPath).isFile() && targetPath.endsWith(".json")) {
+      const summary = validateJsonSpec(targetPath, path.basename(targetPath), fail);
+      if (errors.length > 0) {
+        console.error(`FAIL (${errors.length} error(s)):`);
+        for (const e of errors) console.error(`  - ${e}`);
+        process.exit(1);
+      }
+      console.log(
+        `STRUCTURE VALID: JSON spec "${path.basename(targetPath)}" passed (keys=${summary.keys}, bytes=${summary.bytes}, 0 leaks).`
+      );
+      return;
+    }
+    if (!fs.statSync(targetPath).isDirectory()) {
+      console.error(`FAIL: target must be a skill directory or .json spec: ${targetPath}`);
+      process.exit(1);
+    }
+    const summary = validateSkillDir(targetPath, path.basename(targetPath), fail);
     if (errors.length > 0) {
       console.error(`FAIL (${errors.length} error(s)):`);
       for (const e of errors) console.error(`  - ${e}`);
